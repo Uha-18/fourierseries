@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-function createOrbiters(world) {
+const createOrbiters = (world) => {
   const { orbitConfig } = world;
   const orbiters = [];
 
@@ -19,9 +19,9 @@ function createOrbiters(world) {
   }
 
   return orbiters;
-}
+};
 
-function updateNextOrbit(orbiter, parentX, parentY, dt) {
+const updateNextOrbit = (orbiter, parentX, parentY, dt) => {
   orbiter.angle += orbiter.speed * dt;
 
   orbiter.centerX = parentX;
@@ -29,9 +29,9 @@ function updateNextOrbit(orbiter, parentX, parentY, dt) {
 
   orbiter.x = parentX + Math.cos(orbiter.angle) * orbiter.r;
   orbiter.y = parentY + Math.sin(orbiter.angle) * orbiter.r;
-}
+};
 
-function updateOrbiters(world, dt) {
+const updateOrbiters = (world, dt) => {
   let parentX = world.center.x;
   let parentY = world.center.y;
 
@@ -40,15 +40,15 @@ function updateOrbiters(world, dt) {
     parentX = orbit.x;
     parentY = orbit.y;
   });
-}
+};
 
-function drawOrbiters(orbiters) {
+const drawOrbiters = (orbiters) => {
   orbiters.map((orbit) => {
     r.DrawCircleLines(orbit.centerX, orbit.centerY, orbit.r, r.WHITE);
     r.DrawLine(orbit.centerX, orbit.centerY, orbit.x, orbit.y, r.WHITE);
     r.DrawCircleV({ x: orbit.x, y: orbit.y }, 3, r.RED);
   });
-}
+};
 
 module.exports = {
   createOrbiters,

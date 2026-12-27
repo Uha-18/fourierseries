@@ -49,7 +49,7 @@ const updateRadiusLine = ({ radiusLine, circle }, rad) => {
 };
 
 const update = (world) => {
-  const rad = world.angle * (Math.PI / 180) - 90;
+  const rad = world.angle * (Math.PI / 180);
   world.angle += -2;
 
   updateRadiusLine(world, rad);

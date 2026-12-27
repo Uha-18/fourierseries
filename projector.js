@@ -1,21 +1,21 @@
 const r = require("raylib");
+function projector() {
+  const start = { x: 0, y: 0 };
+  const end = { x: 0, y: 0 };
 
-function updateProjectors(world) {
-  const last = world.orbiters.at(-1);
+  return {
+    updateProjectors: function (world) {
+      const last = world.orbiters.at(-1);
+      start.x = last.x;
+      start.y = last.y;
 
-  world.horizontalProjector.start.x = last.x;
-  world.horizontalProjector.start.y = last.y;
-
-  world.horizontalProjector.end.x = world.waveX;
-  world.horizontalProjector.end.y = last.y;
+      end.x = world.waveX;
+      end.y = last.y;
+    },
+    drawProjector: function () {
+      r.DrawLineV(start, end, r.RED);
+    },
+  };
 }
 
-function drawProjector(world) {
-  r.DrawLineV(
-    world.horizontalProjector.start,
-    world.horizontalProjector.end,
-    r.RED,
-  );
-}
-
-module.exports = { updateProjectors, drawProjector };
+module.exports = { projector };
